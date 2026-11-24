@@ -167,8 +167,9 @@
   }
 
   .footerLinksGrid {
-    grid-template-columns: 1fr;
-    gap: 28px 20px;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
   }
 }
 
