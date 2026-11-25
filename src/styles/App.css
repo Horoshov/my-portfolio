@@ -340,7 +340,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .service-row {
   display: grid;
-  grid-template-columns: 1.5fr 2fr 100px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 2fr) 100px;
   align-items: center;
   padding: 30px 0;
   gap: 12px;
@@ -355,12 +355,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .service-title {
   font-size: 24px;
   font-weight: 500;
+  min-width: 0;
 }
 
 .service-details {
   display: flex;
   align-items: center;
   gap: 30px;
+  min-width: 0;
 }
 
 .service-image-preview {
@@ -369,6 +371,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius: clamp(12px, 2vw, 12px);
   overflow: hidden;
   background: var(--photo-bg);
+  flex-shrink: 0;
 }
 
 .service-image-preview img {
@@ -377,13 +380,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   object-fit: cover;
 }
 
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8px;
+  column-gap: 6px;
+  min-width: 0;
+}
+
 .tag {
+  display: inline-flex;
+  align-items: center;
   padding: 4px 12px;
   border: 1px solid rgba(122, 122, 122, 0.3);
   border-radius: 24px;
   font-size: 12px;
-  margin-right: 5px;
   color: var(--gray-text);
+  white-space: nowrap;
 }
 
 .arrow-circle {
